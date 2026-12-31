@@ -1,0 +1,74 @@
+function eval_a(i: int, j: int) -> float {
+    i_float = float(i)
+    j_float = float(j)
+    return 1.0 / ((i_float + j_float) * (i_float + j_float + 1.0) / 2.0 + i_float + 1.0)
+}
+
+function run() -> float {
+    n = 300
+    iterations = 10
+
+    u: list<float> = []
+    v: list<float> = []
+    index = 0
+    while index < n {
+        u.append(1.0)
+        v.append(0.0)
+        index += 1
+    }
+
+    iteration = 0
+    while iteration < iterations {
+        i = 0
+        while i < n {
+            sum = 0.0
+            j = 0
+            while j < n {
+                sum += eval_a(i, j) * u[j]
+                j += 1
+            }
+            v[i] = sum
+            i += 1
+        }
+
+        i = 0
+        while i < n {
+            u[i] = 0.0
+            i += 1
+        }
+        i = 0
+        while i < n {
+            value = v[i]
+            j = 0
+            while j < n {
+                u[j] += eval_a(i, j) * value
+                j += 1
+            }
+            i += 1
+        }
+        iteration += 1
+    }
+
+    i = 0
+    while i < n {
+        sum = 0.0
+        j = 0
+        while j < n {
+            sum += eval_a(i, j) * u[j]
+            j += 1
+        }
+        v[i] = sum
+        i += 1
+    }
+
+    v_bv = 0.0
+    vv = 0.0
+    index = 0
+    while index < n {
+        v_bv += u[index] * v[index]
+        vv += v[index] * v[index]
+        index += 1
+    }
+
+    return (v_bv / vv) ** 0.5
+}

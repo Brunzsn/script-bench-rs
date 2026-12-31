@@ -1,0 +1,46 @@
+import bench.data
+
+function bench_userdata_method() -> int {
+    object = data.interop_new_doc(7)
+    if object is data.Doc {
+        sum = 0
+        index = 0
+        while index < 100000 {
+            value = object.get()
+            if value is int {
+                sum += value
+            }
+            index += 1
+        }
+        return sum
+    }
+    return 0
+}
+
+function bench_userdata_field_get() -> int {
+    object = data.interop_new_doc(7)
+    if object is data.Doc {
+        sum = 0
+        index = 0
+        while index < 100000 {
+            value = object.value
+            if value is int {
+                sum += value
+            }
+            index += 1
+        }
+        return sum
+    }
+    return 0
+}
+
+function bench_userdata_ctor_rc() -> int {
+    count = 0
+    index = 0
+    while index < 100000 {
+        object = data.interop_new_doc(7)
+        count += 1
+        index += 1
+    }
+    return count
+}

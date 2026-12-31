@@ -8,8 +8,7 @@ const SCRIPTS: Scripts = Scripts {
     js: Some("scripts/interop_userdata.js"),
     koto: Some("scripts/interop_userdata.koto"),
     lua: Some("scripts/interop_userdata.lua"),
-    martite_script: Some("scripts/interop_userdata.mt"),
-    martite_interface: Some("scripts/interop_userdata.mti"),
+    levitas: Some("scripts/interop_userdata.lv"),
     rhai: Some("scripts/interop_userdata.rhai"),
     roto: Some("scripts/interop_userdata.roto"),
     wasm_source: None,
@@ -19,14 +18,16 @@ const SCRIPTS: Scripts = Scripts {
 const NO_FIELDS: Scripts = Scripts {
     koto: None,
     roto: None,
-    martite_script: None,
-    martite_interface: None,
     ..SCRIPTS
 };
 
-const NO_MARTITE_COPY: Scripts = Scripts {
-    martite_script: None,
-    martite_interface: None,
+const NO_FIELD_SET: Scripts = Scripts {
+    levitas: None,
+    ..NO_FIELDS
+};
+
+const NO_LEVITAS_COPY: Scripts = Scripts {
+    levitas: None,
     ..SCRIPTS
 };
 
@@ -54,7 +55,7 @@ pub const FIELD_SET: InteropCase = InteropCase {
     name: "Interop userdata field set",
     op: InteropOp::Userdata(UserdataOp::FieldSet),
     entry: "bench_userdata_field_set",
-    scripts: NO_FIELDS,
+    scripts: NO_FIELD_SET,
     result: ResultKind::Int,
     native: host::native_userdata_field_set,
     validate: validate_field_set,
@@ -64,7 +65,7 @@ pub const CTOR_COPY: InteropCase = InteropCase {
     name: "Interop userdata constructor copy",
     op: InteropOp::Userdata(UserdataOp::ConstructorCopy),
     entry: "bench_userdata_ctor_copy",
-    scripts: NO_MARTITE_COPY,
+    scripts: NO_LEVITAS_COPY,
     result: ResultKind::Int,
     native: host::native_userdata_ctor_copy,
     validate: validate_ctor,

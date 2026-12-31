@@ -1,0 +1,24 @@
+function run() -> int {
+    count = 5000
+    unicode_text = "héllo—世界🚀"
+
+    parts: list<string> = []
+    index = 0
+    while index < count {
+        parts.append(f"item-{index}")
+        index += 1
+    }
+
+    joined = ",".join(parts)
+    split_parts = joined.split(",")
+    pipe_joined = "|".join(split_parts)
+    replaced = pipe_joined.replace("item-", "row-")
+    marked = replaced.replace("row-4999", "last")
+    unicode_length = unicode_text.length()
+
+    checksum = joined.length() + pipe_joined.length() + marked.length() + split_parts.length() + unicode_length
+    if marked.contains("last") {
+        checksum += 1
+    }
+    return checksum
+}

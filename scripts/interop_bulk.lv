@@ -1,0 +1,92 @@
+import bench.data
+
+function make_unit_f64(size: int) -> list<float> {
+    values: list<float> = []
+    index = 0
+    while index < size {
+        values.append(1.0)
+        index += 1
+    }
+    return values
+}
+
+function make_unit_int(size: int) -> list<int> {
+    values: list<int> = []
+    index = 0
+    while index < size {
+        values.append(1)
+        index += 1
+    }
+    return values
+}
+
+F64_1K: list<float> = make_unit_f64(1000)
+F64_100K: list<float> = make_unit_f64(100000)
+F64_1M: list<float> = make_unit_f64(1000000)
+U8_1K: list<int> = make_unit_int(1000)
+U8_100K: list<int> = make_unit_int(100000)
+U8_1M: list<int> = make_unit_int(1000000)
+
+function bench_bulk_f64_in_list(values: list<float>) -> float {
+    sum = 0.0
+    for value in values {
+        sum += value
+    }
+    return sum
+}
+
+function bench_bulk_u8_in_list(values: list<int>) -> int {
+    sum = 0
+    for value in values {
+        sum += value
+    }
+    return sum
+}
+
+function bench_bulk_f64_out_list_1k() -> float {
+    result = data.interop_sum_f64_list(F64_1K)
+    if result is float {
+        return result
+    }
+    return 0.0
+}
+
+function bench_bulk_f64_out_list_100k() -> float {
+    result = data.interop_sum_f64_list(F64_100K)
+    if result is float {
+        return result
+    }
+    return 0.0
+}
+
+function bench_bulk_f64_out_list_1m() -> float {
+    result = data.interop_sum_f64_list(F64_1M)
+    if result is float {
+        return result
+    }
+    return 0.0
+}
+
+function bench_bulk_u8_out_list_1k() -> int {
+    result = data.interop_sum_int_list(U8_1K)
+    if result is int {
+        return result
+    }
+    return 0
+}
+
+function bench_bulk_u8_out_list_100k() -> int {
+    result = data.interop_sum_int_list(U8_100K)
+    if result is int {
+        return result
+    }
+    return 0
+}
+
+function bench_bulk_u8_out_list_1m() -> int {
+    result = data.interop_sum_int_list(U8_1M)
+    if result is int {
+        return result
+    }
+    return 0
+}

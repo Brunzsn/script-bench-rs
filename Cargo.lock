@@ -149,6 +149,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
+name = "bincode-next"
+version = "3.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e289ae0e3dfb546a0670c572b5001be7a8691044731d666f9187e98124285565"
+dependencies = [
+ "pastey",
+ "rapidhash",
+ "serde",
+ "unty-next",
+]
+
+[[package]]
 name = "bitflags"
 version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -428,6 +440,12 @@ name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "cfg_aliases"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "chacha20"
@@ -1067,6 +1085,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "derive_more"
+version = "2.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d751e9e49156b02b44f9c1815bcb94b984cdcc4396ecc32521c739452808b134"
+dependencies = [
+ "derive_more-impl",
+]
+
+[[package]]
+name = "derive_more-impl"
+version = "2.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "799a97264921d8623a957f6c3b9011f3b5492f557bbb7a5a19b7fa6d06ba8dcb"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1139,6 +1178,16 @@ name = "either"
 version = "1.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34"
+
+[[package]]
+name = "either-or-both"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6717164c227120ba9ddf3e2b32305fc0122741d3ee41a54968eae7573ee01933"
+dependencies = [
+ "indexmap",
+ "serde",
+]
 
 [[package]]
 name = "embedded-io"
@@ -1489,6 +1538,52 @@ dependencies = [
  "hashbrown 0.16.1",
  "indexmap",
  "stable_deref_trait",
+]
+
+[[package]]
+name = "gungraun"
+version = "0.20.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1687599398f5c59d0308c1862d375c86af78e1d83987ff8e753d3fa169c92fa8"
+dependencies = [
+ "bincode-next",
+ "derive_more",
+ "gungraun-common",
+ "gungraun-macros",
+ "gungraun-runner",
+ "nix",
+]
+
+[[package]]
+name = "gungraun-common"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc270ba55639babb5806b62d4bfbc35e15ca15791e3ec00c7b92b39c62a9d8eb"
+
+[[package]]
+name = "gungraun-macros"
+version = "0.10.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e5fa05ea62ce874bc7a09c5cae3ce0979d3e9e0b79a829900904926f8ef079bd"
+dependencies = [
+ "derive_more",
+ "proc-macro-error3",
+ "proc-macro2",
+ "quote",
+ "rustc_version",
+ "serde",
+ "serde_json",
+ "syn 3.0.6",
+]
+
+[[package]]
+name = "gungraun-runner"
+version = "0.20.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "03a8014b32d3147ea76769f1910a57fbb66a105fa53ba3b7af1598938d401c9f"
+dependencies = [
+ "either-or-both",
+ "serde",
 ]
 
 [[package]]
@@ -1962,6 +2057,204 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
 
 [[package]]
+name = "levitas"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-executor",
+ "levitas-stdlib",
+ "levitas-syntax",
+ "levitas-types",
+]
+
+[[package]]
+name = "levitas-abi"
+version = "0.1.0"
+
+[[package]]
+name = "levitas-analysis"
+version = "0.1.0"
+dependencies = [
+ "levitas-syntax",
+]
+
+[[package]]
+name = "levitas-bytecode"
+version = "0.1.0"
+dependencies = [
+ "levitas-analysis",
+ "levitas-core",
+ "levitas-ir",
+ "levitas-lir",
+ "levitas-syntax",
+]
+
+[[package]]
+name = "levitas-core"
+version = "0.1.0"
+
+[[package]]
+name = "levitas-diagnostics"
+version = "0.1.0"
+
+[[package]]
+name = "levitas-executor"
+version = "0.1.0"
+dependencies = [
+ "levitas-analysis",
+ "levitas-bytecode",
+ "levitas-core",
+ "levitas-ir",
+ "levitas-lir",
+ "levitas-plugin-loader",
+ "levitas-stdlib",
+ "levitas-syntax",
+]
+
+[[package]]
+name = "levitas-ir"
+version = "0.1.0"
+dependencies = [
+ "levitas-analysis",
+ "levitas-core",
+ "levitas-stdlib",
+ "levitas-syntax",
+]
+
+[[package]]
+name = "levitas-lir"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-ir",
+]
+
+[[package]]
+name = "levitas-plugin-loader"
+version = "0.1.0"
+dependencies = [
+ "levitas-abi",
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-cell"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-channel"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-env"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-util",
+]
+
+[[package]]
+name = "levitas-std-fs"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-util",
+]
+
+[[package]]
+name = "levitas-std-isolate"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-util",
+]
+
+[[package]]
+name = "levitas-std-json"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-math"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-process"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-util",
+]
+
+[[package]]
+name = "levitas-std-task"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-util",
+]
+
+[[package]]
+name = "levitas-std-time"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-std-util"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+]
+
+[[package]]
+name = "levitas-stdlib"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-std-cell",
+ "levitas-std-channel",
+ "levitas-std-env",
+ "levitas-std-fs",
+ "levitas-std-isolate",
+ "levitas-std-json",
+ "levitas-std-math",
+ "levitas-std-process",
+ "levitas-std-task",
+ "levitas-std-time",
+]
+
+[[package]]
+name = "levitas-syntax"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-diagnostics",
+]
+
+[[package]]
+name = "levitas-types"
+version = "0.1.0"
+dependencies = [
+ "levitas-core",
+ "levitas-diagnostics",
+ "levitas-plugin-loader",
+ "levitas-syntax",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.190"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2102,6 +2395,18 @@ name = "multiversion_no_op"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+
+[[package]]
+name = "nix"
+version = "0.32.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+dependencies = [
+ "bitflags 2.13.2",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
 
 [[package]]
 name = "num-bigint"
@@ -2416,6 +2721,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "proc-macro-error-attr3"
+version = "3.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f282be9146e0c1dc515b4034d9d52b0f8907c8f5ef8507399d32798fefbb7d6"
+dependencies = [
+ "proc-macro2",
+ "quote",
+]
+
+[[package]]
+name = "proc-macro-error3"
+version = "3.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df42a8ab18a7aeae99b7a536e90d0767c78bf782b2763412531613f7fee23310"
+dependencies = [
+ "proc-macro-error-attr3",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.6",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2484,6 +2811,15 @@ name = "rand_core"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
+
+[[package]]
+name = "rapidhash"
+version = "4.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5da7e78a036ce858e8d55b7e7dc8ba3a88b78350fd2155d3591bbd966b58589e"
+dependencies = [
+ "rustversion",
+]
 
 [[package]]
 name = "rayon"
@@ -2784,10 +3120,11 @@ dependencies = [
  "boa_gc",
  "boa_runtime",
  "criterion",
+ "gungraun",
  "itertools 0.15.0",
  "koto",
+ "levitas",
  "mlua",
- "rand",
  "rhai",
  "roto",
  "rquickjs",
@@ -3282,6 +3619,12 @@ name = "unicode-xid"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+
+[[package]]
+name = "unty-next"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16062d030850f35054e37746427b9febb74a2f24c9c6dd6fa2d0c13c5f53221e"
 
 [[package]]
 name = "url"

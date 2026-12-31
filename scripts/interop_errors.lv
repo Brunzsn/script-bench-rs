@@ -1,0 +1,20 @@
+import bench.data
+
+function bench_error_caught() -> int {
+    count = 0
+    index = 0
+    while index < 10000 {
+        try {
+            data.interop_fail()
+        } catch e {
+            count += 1
+        }
+        index += 1
+    }
+    return count
+}
+
+function bench_error_propagates() -> int {
+    data.interop_fail()
+    return 0
+}

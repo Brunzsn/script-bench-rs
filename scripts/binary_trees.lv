@@ -1,0 +1,26 @@
+record TreeNode {
+    left: TreeNode?,
+    right: TreeNode?,
+}
+
+function build(level: int) -> TreeNode? {
+    if level == 0 {
+        return none
+    }
+    return TreeNode { left: build(level - 1), right: build(level - 1) }
+}
+
+function count(node: TreeNode?) -> int {
+    if node == none {
+        return 1
+    }
+    return 1 + count(node.left) + count(node.right)
+}
+
+function run() -> int {
+    total = 0
+    for iteration in range(20) {
+        total += count(build(14))
+    }
+    return total
+}

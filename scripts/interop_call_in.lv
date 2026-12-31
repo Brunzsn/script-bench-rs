@@ -1,0 +1,3 @@
+function update(dt: float) -> float {
+    return dt * 2.0 + 1.0
+}

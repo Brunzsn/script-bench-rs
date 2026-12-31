@@ -1,0 +1,9 @@
+function run() -> float {
+    value = 1.0
+    index = 0
+    while index < 5000000 {
+        value = value * 0.999999 + 0.000001
+        index += 1
+    }
+    return value
+}

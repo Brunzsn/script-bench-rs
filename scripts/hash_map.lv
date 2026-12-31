@@ -1,0 +1,25 @@
+function run() -> int {
+    count = 20000
+    modulus = 1000000007
+
+    table: map<string, int> = {}
+    index = 0
+    while index < count {
+        table[f"key{index}"] = index * 3
+        index += 1
+    }
+
+    looked_up = 0
+    index = 0
+    while index < count {
+        looked_up += table[f"key{index}"]
+        index += 1
+    }
+
+    iterated = 0
+    for entry in table.items() {
+        iterated += entry.second
+    }
+
+    return (looked_up + iterated + length(table)) % modulus
+}

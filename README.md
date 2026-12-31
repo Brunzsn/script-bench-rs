@@ -4,7 +4,7 @@ The project goal is to benchmark most popular embedded scripting languages for R
 
 - [boa](https://boajs.dev)
 - [koto](https://crates.io/crates/koto)
-- [martite](https://github.com/Brunzsn/Martite)
+- [levitas](https://github.com/Brunzsn/levitas)
 - [mlua](https://crates.io/crates/mlua) (Lua 5.5 and Luau)
 - [rhai](https://crates.io/crates/rhai)
 - [roto](https://crates.io/crates/roto)
@@ -20,7 +20,7 @@ Simply run `uv run bench.py` to generate images. It requires `cargo criterion` a
 
 You also must have `wasm32-unknown-unknown` target installed for webassembly benchmarks.
 
-The Martite benchmark uses a sibling checkout at `../martite` for its path dependency. Clone both repositories side by side, or let the GitHub Actions workflow configure the same layout.
+The Levitas benchmark uses a sibling checkout at `../Levitas` for its path dependency. Clone both repositories side by side, or let the GitHub Actions workflow configure the same layout.
 
 The `benchmarks` workflow splits the engines across a matrix of `ubuntu-latest` runners. Each matrix job measures `native` and one engine back to back (`uv run bench.py --engine <name>`) and uploads raw results; a summary job (`uv run bench.py --summary <dir>`) merges them into consolidated figures and only runs when every engine job passed. Those artifacts are not directly comparable to the macOS numbers below.
 
@@ -54,7 +54,7 @@ Interop cases live in a parallel registry (`src/interop/`) because their timed p
 - `Interop serde nested ...` — a nested object is converted between Rust and script values in both directions.
 - `Interop error ...` — a host error is caught in the script, or propagated to the host.
 
-Call, call-in, callback and userdata cases use 100k iterations per timed invocation; serde and error cases use 10k. Bulk list cases use engine-native arrays/tables; buffer cases use typed arrays for Boa/QuickJS and Luau buffers for Luau, and are skipped by the other engines. Martite has no host methods, so its userdata case calls free host functions on opaque handles; its callbacks are hooks and its error paths use `Result` values. Martite runs only the from-script serde direction. Roto skips callbacks, bulk data, serde and error paths. `wasmi` and `wasmtime` do not run interop cases.
+Call, call-in, callback and userdata cases use 100k iterations per timed invocation; serde and error cases use 10k. Bulk list cases use engine-native arrays/tables; buffer cases use typed arrays for Boa/QuickJS and Luau buffers for Luau, and are skipped by the other engines. Levitas host values expose methods and read-only properties, so its userdata cases cover method calls, property reads and handle construction; it has no writable host properties or copy-like host values, so those cases are skipped. Its error paths use exceptions, and it runs only the from-script serde direction. Roto skips callbacks, bulk data, serde and error paths. `wasmi` and `wasmtime` do not run interop cases.
 
 ## Adding a benchmark case
 
@@ -89,7 +89,7 @@ Everything else (criterion targets, validation reporting, plots) is driven by th
 | rustc | v1.99.0 |
 | boa | v0.22.0 |
 | koto | v0.16.1 |
-| martite | v0.1.0 |
+| levitas | v0.1.0 |
 | mlua | v0.12.2 |
 | rhai | v1.26.1 |
 | roto | v0.12.0 |

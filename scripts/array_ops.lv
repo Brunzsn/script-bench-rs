@@ -1,0 +1,25 @@
+function run() -> int {
+    count = 100000
+    modulus = 1000000007
+
+    values: list<int> = []
+    index = 0
+    while index < count {
+        values.append(index)
+        index += 1
+    }
+
+    indexed_sum = 0
+    index = 0
+    while index < count {
+        indexed_sum += values[index]
+        index += 1
+    }
+
+    iterated_sum = 0
+    for value in values {
+        iterated_sum += value
+    }
+
+    return (indexed_sum + iterated_sum) % modulus
+}

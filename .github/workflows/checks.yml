@@ -23,7 +23,7 @@ jobs:
         engine:
           - boa
           - koto
-          - martite
+          - levitas
           - mlua_lua55
           - mlua_luau
           - rhai
@@ -37,11 +37,11 @@ jobs:
         with:
           path: bench
 
-      - name: Checkout Martite
+      - name: Checkout Levitas
         uses: actions/checkout@v4
         with:
-          repository: Brunzsn/Martite
-          path: martite
+          repository: Brunzsn/levitas
+          path: Levitas
           ref: dev
 
       - name: Install Rust
@@ -84,11 +84,11 @@ jobs:
         with:
           path: bench
 
-      - name: Checkout Martite
+      - name: Checkout Levitas
         uses: actions/checkout@v4
         with:
-          repository: Brunzsn/Martite
-          path: martite
+          repository: Brunzsn/levitas
+          path: Levitas
           ref: dev
 
       - name: Install Rust

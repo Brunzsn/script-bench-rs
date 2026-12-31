@@ -1,0 +1,90 @@
+import bench.data
+
+CHARSET: list<string> = [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+]
+
+record Bounds {
+    lo: int,
+    hi: int,
+}
+
+function generate_string(length: int) -> string {
+    chars: list<string> = []
+    index = 0
+    while index < length {
+        pick = data.rand(CHARSET.length())
+        if pick is int {
+            chars.append(CHARSET[pick])
+        }
+        index += 1
+    }
+    return "".join(chars)
+}
+
+function run() -> list<data.RustData> {
+    values: list<data.RustData> = []
+    count = 0
+    while count < 10000 {
+        extra = data.rand(16)
+        if extra is int {
+            item = data.rust_data_new(generate_string(8 + extra))
+            if item is data.RustData {
+                values.append(item)
+            }
+        }
+        count += 1
+    }
+
+    stack: list<Bounds> = [Bounds { lo: 0, hi: values.length() - 1 }]
+    while stack.length() > 0 {
+        bounds = stack.pop()
+        lo = bounds.lo
+        hi = bounds.hi
+        if lo < hi {
+            pivot_index = (lo + hi) >> 1
+            pivot = values[pivot_index]
+            values[pivot_index] = values[hi]
+            values[hi] = pivot
+
+            split = lo
+            scan = lo
+            while scan < hi {
+                less = data.rust_data_lt(values[scan], pivot)
+                if less is bool {
+                    if less {
+                        swap_value = values[scan]
+                        values[scan] = values[split]
+                        values[split] = swap_value
+                        split += 1
+                    }
+                }
+                scan += 1
+            }
+
+            final_swap = values[split]
+            values[split] = values[hi]
+            values[hi] = final_swap
+
+            stack.append(Bounds { lo: lo, hi: split - 1 })
+            stack.append(Bounds { lo: split + 1, hi: hi })
+        }
+    }
+
+    return values
+}

@@ -1,0 +1,9 @@
+import bench.data
+
+function make_callback(value: int) -> int {
+    result = data.interop_callback(value)
+    if result is int {
+        return result
+    }
+    return 0
+}

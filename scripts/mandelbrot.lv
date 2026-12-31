@@ -1,0 +1,32 @@
+function run() -> float {
+    size = 400
+    size_float = float(size)
+    max_iterations = 50
+    checksum = 0.0
+    y = 0
+
+    while y < size {
+        ci = 2.0 * float(y) / size_float - 1.0
+        x = 0
+        while x < size {
+            cr = 2.0 * float(x) / size_float - 1.5
+            zr = 0.0
+            zi = 0.0
+            iteration = 0
+            while iteration < max_iterations {
+                if zr * zr + zi * zi > 4.0 {
+                    break
+                }
+                next_zr = zr * zr - zi * zi + cr
+                zi = 2.0 * zr * zi + ci
+                zr = next_zr
+                iteration += 1
+            }
+            checksum += float(iteration)
+            x += 1
+        }
+        y += 1
+    }
+
+    return checksum
+}

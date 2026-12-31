@@ -39,7 +39,7 @@ WASM_ENGINES = {"wasmi", "wasmtime"}
 ENGINE_LABELS = {
     "boa": "boa (JS)",
     "koto": "koto",
-    "martite": "martite",
+    "levitas": "levitas",
     "mlua_lua55": "Lua 5.5",
     "mlua_luau": "Luau",
     "native": "native Rust",

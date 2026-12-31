@@ -1,0 +1,49 @@
+function map_values(values: list<int>, f: (x: int) -> int) -> list<int> {
+    out: list<int> = []
+    for value in values {
+        out.append(f(value))
+    }
+    return out
+}
+
+function filter_values(values: list<int>, pred: (x: int) -> bool) -> list<int> {
+    out: list<int> = []
+    for value in values {
+        if pred(value) {
+            out.append(value)
+        }
+    }
+    return out
+}
+
+function fold_values(values: list<int>, f: (acc: int, x: int) -> int, init: int) -> int {
+    acc = init
+    for value in values {
+        acc = f(acc, value)
+    }
+    return acc
+}
+
+function run() -> int {
+    count = 10000
+    passes = 50
+    modulus = 1000000007
+
+    values: list<int> = []
+    index = 0
+    while index < count {
+        values.append(index)
+        index += 1
+    }
+
+    checksum = 0
+    pass = 0
+    while pass < passes {
+        mapped = map_values(values, (x: int) => x * 2)
+        filtered = filter_values(mapped, (x: int) => x % 3 == 0)
+        sum = fold_values(filtered, (acc: int, x: int) => acc + x, 0)
+        checksum = (checksum + sum) % modulus
+        pass += 1
+    }
+    return checksum
+}

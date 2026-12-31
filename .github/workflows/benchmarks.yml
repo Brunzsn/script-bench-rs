@@ -3,8 +3,8 @@ name: benchmarks
 on:
   workflow_dispatch:
     inputs:
-      martite-ref:
-        description: Martite commit, branch, or tag
+      levitas-ref:
+        description: Levitas commit, branch, or tag
         required: false
         default: dev
   schedule:
@@ -28,7 +28,7 @@ jobs:
         engine:
           - boa
           - koto
-          - martite
+          - levitas
           - mlua_lua55
           - mlua_luau
           - rhai
@@ -42,12 +42,12 @@ jobs:
         with:
           path: bench
 
-      - name: Checkout Martite
+      - name: Checkout Levitas
         uses: actions/checkout@v4
         with:
-          repository: Brunzsn/Martite
-          path: martite
-          ref: ${{ github.event.inputs['martite-ref'] || 'dev' }}
+          repository: Brunzsn/levitas
+          path: Levitas
+          ref: ${{ github.event.inputs['levitas-ref'] || 'dev' }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -94,12 +94,12 @@ jobs:
         with:
           path: bench
 
-      - name: Checkout Martite
+      - name: Checkout Levitas
         uses: actions/checkout@v4
         with:
-          repository: Brunzsn/Martite
-          path: martite
-          ref: ${{ github.event.inputs['martite-ref'] || 'dev' }}
+          repository: Brunzsn/levitas
+          path: Levitas
+          ref: ${{ github.event.inputs['levitas-ref'] || 'dev' }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
